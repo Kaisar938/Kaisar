@@ -867,6 +867,7 @@ footer {
         <span class="cval" id="cfDiskon" style="color:var(--green)">—</span>
       </div>
       <div class="confirm-row"><span class="clabel">Username</span><span class="cval" id="cfUser">—</span></div>
+      <div class="confirm-row"><span class="clabel">Pembayaran</span><span class="cval" id="cfBayar">—</span></div>
     </div>
 
     <div style="display:flex;flex-direction:column;gap:16px">
@@ -890,7 +891,7 @@ footer {
       </div>
       <div>
         <label class="field-label">Metode Pembayaran <span style="color:var(--red)">*</span></label>
-        <select id="payment">
+        <select id="payment" onchange="document.getElementById('cfBayar').textContent=this.value||'—'">
           <option value="">Pilih metode pembayaran</option>
           <option>Bank Transfer</option>
           <option>QRIS</option>
