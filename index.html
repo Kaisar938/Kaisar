@@ -7,17 +7,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
-  --gold: #F7C948;
-  --gold-dark: #D4A017;
-  --gold-light: #FFF3B0;
-  --bg: #0A0A0F;
-  --surface: #111118;
-  --surface2: #18181F;
+  --gold: #A78BFA;
+  --gold-dark: #7C5CF0;
+  --gold-light: #E4DBFF;
+  --bg: #090B16;
+  --surface: #11142A;
+  --surface2: #191D38;
   --border: rgba(255,255,255,0.07);
-  --border-gold: rgba(247,201,72,0.35);
+  --border-gold: rgba(167,139,250,0.35);
   --text: #F0F0F5;
   --muted: #6E6E80;
-  --accent: #F7C948;
+  --accent: #A78BFA;
   --green: #22C55E;
   --red: #EF4444;
 }
@@ -33,7 +33,7 @@ body::before {
   position: fixed;
   inset: 0;
   background:
-    radial-gradient(ellipse 60% 40% at 80% 10%, rgba(247,201,72,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 10%, rgba(167,139,250,0.06) 0%, transparent 60%),
     radial-gradient(ellipse 40% 30% at 10% 80%, rgba(120,80,200,0.05) 0%, transparent 50%);
   pointer-events: none;
   z-index: 0;
@@ -97,7 +97,7 @@ nav {
 .nav-links a:hover { color: var(--text); }
 .nav-cta {
   background: var(--gold);
-  color: #0A0A0F;
+  color: #090B16;
   border: none;
   padding: 9px 20px;
   border-radius: 8px;
@@ -107,7 +107,7 @@ nav {
   cursor: pointer;
   transition: all 0.2s;
 }
-.nav-cta:hover { background: #FFD700; transform: translateY(-1px); }
+.nav-cta:hover { background: #C4B5FD; transform: translateY(-1px); }
 .hamburger {
   display: none;
   background: none;
@@ -162,7 +162,7 @@ main {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(247,201,72,0.1);
+  background: rgba(167,139,250,0.1);
   border: 1px solid var(--border-gold);
   padding: 6px 14px;
   border-radius: 100px;
@@ -252,7 +252,7 @@ main {
   font-family: 'Syne', sans-serif;
   font-size: 36px;
   font-weight: 800;
-  color: rgba(247,201,72,0.12);
+  color: rgba(167,139,250,0.12);
   line-height: 1;
   margin-bottom: 12px;
 }
@@ -293,7 +293,7 @@ main {
   transition: opacity 0.2s;
 }
 .paket:hover { border-color: var(--border-gold); transform: translateY(-2px); }
-.paket.active { background: rgba(247,201,72,0.08); border-color: var(--gold); }
+.paket.active { background: rgba(167,139,250,0.08); border-color: var(--gold); }
 .paket.active::before { opacity: 1; }
 .paket-icon { font-size: 20px; margin-bottom: 8px; }
 .paket-rbx {
@@ -320,7 +320,7 @@ main {
   align-items: center;
   justify-content: center;
   font-size: 10px;
-  color: #0A0A0F;
+  color: #090B16;
   font-weight: 800;
   transform: scale(0);
   transition: transform 0.2s;
@@ -366,7 +366,7 @@ input::-webkit-outer-spin-button,
 input::-webkit-inner-spin-button { -webkit-appearance: none; }
 input:focus, select:focus {
   border-color: var(--gold);
-  background: rgba(247,201,72,0.04);
+  background: rgba(167,139,250,0.04);
 }
 select option { background: var(--surface); }
 .hint { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
@@ -391,7 +391,7 @@ select option { background: var(--surface); }
 }
 .calc-btn:hover { border-color: var(--border-gold); }
 .calc-btn.active {
-  background: rgba(247,201,72,0.12);
+  background: rgba(167,139,250,0.12);
   border-color: var(--gold);
   color: var(--gold);
 }
@@ -410,7 +410,7 @@ select option { background: var(--surface); }
 .result-box b { color: var(--gold); font-weight: 700; }
 .confirm-panel {
   display: none;
-  background: rgba(247,201,72,0.04);
+  background: rgba(167,139,250,0.04);
   border: 1px solid var(--border-gold);
   border-radius: 16px;
   padding: 20px;
@@ -444,8 +444,8 @@ select option { background: var(--surface); }
   justify-content: center;
   gap: 8px;
   margin: 16px auto 0;
-  background: linear-gradient(135deg, #F7C948 0%, #FFD700 50%, #F7C948 100%);
-  color: #0A0A0F;
+  background: linear-gradient(135deg, #A78BFA 0%, #C4B5FD 50%, #A78BFA 100%);
+  color: #090B16;
   border: none;
   border-radius: 100px;
   padding: 18px 48px;
@@ -456,7 +456,7 @@ select option { background: var(--surface); }
   transition: all 0.25s;
   margin-top: 20px;
   letter-spacing: 0.2px;
-  box-shadow: 0 4px 20px rgba(247,201,72,0.3), 0 1px 0 rgba(255,255,255,0.2) inset;
+  box-shadow: 0 4px 20px rgba(167,139,250,0.3), 0 1px 0 rgba(255,255,255,0.2) inset;
   position: relative;
   overflow: hidden;
 }
@@ -468,11 +468,11 @@ select option { background: var(--surface); }
   pointer-events: none;
 }
 .btn-primary:hover:not(:disabled) {
-  background: linear-gradient(135deg, #FFD700 0%, #FFC200 50%, #FFD700 100%);
+  background: linear-gradient(135deg, #C4B5FD 0%, #8B6CF6 50%, #C4B5FD 100%);
   transform: translateY(-2px);
-  box-shadow: 0 12px 32px rgba(247,201,72,0.4), 0 1px 0 rgba(255,255,255,0.2) inset;
+  box-shadow: 0 12px 32px rgba(167,139,250,0.4), 0 1px 0 rgba(255,255,255,0.2) inset;
 }
-.btn-primary:active:not(:disabled) { transform: translateY(0); box-shadow: 0 4px 12px rgba(247,201,72,0.2); }
+.btn-primary:active:not(:disabled) { transform: translateY(0); box-shadow: 0 4px 12px rgba(167,139,250,0.2); }
 .btn-primary:disabled {
   opacity: 0.7;
   cursor: not-allowed;
@@ -541,7 +541,7 @@ select option { background: var(--surface); }
 }
 .faq-item.open .faq-arrow {
   transform: rotate(180deg);
-  background: rgba(247,201,72,0.12);
+  background: rgba(167,139,250,0.12);
   border-color: var(--border-gold);
   color: var(--gold);
 }
@@ -612,7 +612,7 @@ footer {
 .social-icon:hover {
   border-color: var(--border-gold);
   color: var(--gold);
-  background: rgba(247,201,72,0.08);
+  background: rgba(167,139,250,0.08);
 }
 .footer-payment {
   max-width: 960px;
@@ -687,7 +687,7 @@ footer {
 .maint-btn {
   display: inline-block;
   background: var(--gold);
-  color: #0A0A0F;
+  color: #090B16;
   font-family: 'Syne', sans-serif;
   font-weight: 800;
   font-size: 14px;
@@ -696,7 +696,7 @@ footer {
   text-decoration: none;
   transition: all 0.2s;
 }
-.maint-btn:hover { background: #FFD700; }
+.maint-btn:hover { background: #C4B5FD; }
 .wa-float {
   position: fixed;
   bottom: 24px;
@@ -798,7 +798,7 @@ footer {
     <p>Proses cepat, harga transparan. Ribuan transaksi sukses sejak 2023.</p>
     <div class="hero-stats">
       <div class="stat"><div class="stat-num">1.000+</div><div class="stat-label">Transaksi Sukses</div></div>
-      <div class="stat"><div class="stat-num">5 Hari</div><div class="stat-label">Proses Robux</div></div>
+      <div class="stat"><div class="stat-num">Instan</div><div class="stat-label">Tanpa Nunggu 5 Hari</div></div>
       <div class="stat"><div class="stat-num">24 Jam</div><div class="stat-label">Support Aktif</div></div>
     </div>
   </section>
@@ -820,11 +820,9 @@ footer {
     <div class="section-title">Cara Order Robux</div>
     <div class="steps">
       <div class="step-card"><div class="step-num">01</div><h3>Pilih Paket</h3><p>Pilih paket atau isi custom. Minimal 100 Robux.</p></div>
-      <div class="step-card"><div class="step-num">02</div><h3>Salin Place ID</h3><p>Buka game kamu di Roblox, salin Place ID dari URL atau halaman game.</p></div>
-      <div class="step-card"><div class="step-num">03</div><h3>Buat Gamepass</h3><p>Belum tau cara buat? <a href="https://vt.tiktok.com/ZSxNHYpby/" target="_blank">Tonton video TikTok kami.</a></p></div>
-      <div class="step-card"><div class="step-num">04</div><h3>Set Harga Gamepass</h3><p>Gunakan <a href="#kalkulator">Kalkulator</a> → tekan After Tax → set harga sesuai angka.</p></div>
-      <div class="step-card"><div class="step-num">05</div><h3>Isi Form & Kirim</h3><p>Isi Gamepass ID, Place ID, pilih pembayaran, klik Top Up — selesai!</p></div>
-      <div class="step-card" style="border-color:var(--border-gold);background:rgba(247,201,72,0.04);grid-column:1/-1">
+      <div class="step-card"><div class="step-num">02</div><h3>Isi Username</h3><p>Masukkan username Roblox kamu.</p></div>
+      <div class="step-card"><div class="step-num">03</div><h3>Top Up Sekarang</h3><p>Pilih pembayaran, lalu pencet Top Up Sekarang.</p></div>
+      <div class="step-card" style="border-color:var(--border-gold);background:rgba(167,139,250,0.04);grid-column:1/-1">
         <div style="display:flex;align-items:center;gap:12px">
           <span style="font-size:28px">🎬</span>
           <div>
@@ -868,26 +866,22 @@ footer {
         <span class="clabel">Diskon</span>
         <span class="cval" id="cfDiskon" style="color:var(--green)">—</span>
       </div>
-      <div class="confirm-row"><span class="clabel">Before Tax</span><span class="cval" id="cfBefore">—</span></div>
-      <div class="confirm-row"><span class="clabel">After Tax (Set Gamepass)</span><span class="cval" id="cfAfter">—</span></div>
-      <div class="confirm-row"><span class="clabel">Gamepass ID</span><span class="cval" id="cfPass">—</span></div>
-      <div class="confirm-row"><span class="clabel">Place ID</span><span class="cval" id="cfPlace">—</span></div>
+      <div class="confirm-row"><span class="clabel">Username</span><span class="cval" id="cfUser">—</span></div>
     </div>
 
     <div style="display:flex;flex-direction:column;gap:16px">
-      <div>
-        <label class="field-label">Gamepass ID</label>
-        <input type="text" id="passId" inputmode="numeric" placeholder="Contoh: 123456789">
-        <div class="hint">🔒 Kami tidak pernah minta password, OTP, atau login Roblox.</div>
-        <div class="error" id="passError">Gamepass ID harus berupa angka saja</div>
-        <div class="hint" style="margin-top:8px">Tidak tau cara cek Gamepass ID? <a href="https://whatsapp.com/channel/0029VbBxOdG5Ui2Xlg1qYC0o" target="_blank" style="color:var(--gold)">Cek panduan kami.</a></div>
+      <div style="padding:12px;border:1px solid var(--border-gold);border-radius:10px;font-size:14px">
+        ⚡ <b>Proses langsung masuk</b> setelah pembayaran dikonfirmasi, tanpa nunggu 5 hari, dan bisa langsung dipakai.<br>
+        ⚠️ <b>Syarat order:</b> umur 18+ dan Verifikasi 2 Langkah (2FA) harus ON.
       </div>
       <div>
-        <label class="field-label">Place ID</label>
-        <input type="text" id="placeId" inputmode="numeric" placeholder="Contoh: 987654321">
-        <div class="hint">🎮 Place ID adalah ID game/place tempat Gamepass kamu dibuat.</div>
-        <div class="error" id="placeError">Place ID harus berupa angka saja</div>
-        <div class="hint" style="margin-top:8px">Tidak tau cara cek Place ID? <a href="https://whatsapp.com/channel/0029VbBxOdG5Ui2Xlg1qYC0o" target="_blank" style="color:var(--gold)">Cek panduan kami.</a></div>
+        <label class="field-label">Username Roblox</label>
+        <input type="text" id="userName" maxlength="20" autocomplete="off" placeholder="Contoh: builderman" oninput="document.getElementById('cfUser').textContent=this.value.trim()||'—'">
+        <div id="avaBox" style="display:none;align-items:center;gap:12px;margin-top:10px">
+          <img id="avaImg" alt="Avatar Roblox" style="width:72px;height:72px;border-radius:12px;background:var(--surface2)">
+          <b id="avaName"></b>
+        </div>
+        <div class="hint">🔒 Kami tidak pernah minta password, OTP, atau kode 2FA.</div>
       </div>
       <div>
         <label class="field-label">Kode Promo <span style="color:var(--muted);font-weight:400;text-transform:none">(Opsional)</span></label>
@@ -909,7 +903,7 @@ footer {
       <div class="trust-icon">🛡️</div>
       <div>
         <b style="color:var(--text);font-size:13px">Aman — Bukan Phishing</b>
-        <div style="margin-top:2px">Kami tidak pernah meminta: password Roblox, kode OTP, atau login akun. Proses via Gamepass resmi Roblox.</div>
+        <div style="margin-top:2px">Kami tidak pernah meminta: password Roblox, kode OTP, atau login akun. </div>
       </div>
     </div>
 
@@ -922,16 +916,6 @@ footer {
     <div class="section-label">Tools</div>
     <div class="section-title">Kalkulator Robux</div>
     <div class="two-col">
-      <div class="card">
-        <div class="field-label" style="margin-bottom:8px">Hitung dari Robux</div>
-        <input type="number" id="calcRobuxInput" placeholder="Masukkan Robux">
-        <div class="calc-btns">
-          <button class="calc-btn" id="btnBefore" onclick="calcRobux('before')">Before Tax</button>
-          <button class="calc-btn" id="btnAfter" onclick="calcRobux('after')">After Tax</button>
-        </div>
-        <div class="result-box" id="resRobux">Masukkan jumlah Robux, pilih Before atau After Tax.</div>
-        <div style="margin-top:8px;font-size:12px;color:var(--muted)" id="robuxNote">After Tax: Robux yang diterima tepat sesuai yang kamu inginkan.</div>
-      </div>
       <div class="card">
         <div class="field-label" style="margin-bottom:8px">Hitung dari Harga (Rp)</div>
         <input type="number" id="calcHargaInput" placeholder="Contoh: 10500" oninput="calcHarga()">
@@ -1016,8 +1000,8 @@ const CONFIG_URL = `https://raw.githubusercontent.com/${GH_USER}/${GH_REPO}/main
 const WA_NUM     = "6285134906145";
 const PAKET_DATA = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000];
 
-let RATE         = 105;
-let RATE_CORET   = 112;
+let RATE         = 140;
+let RATE_CORET   = 150;
 let PROMO_LIST   = {};
 let selectedRobux = 0;
 let promoPercent  = 0;
@@ -1038,13 +1022,14 @@ function debounce(fn, delay) {
 // ─── FETCH CONFIG DARI GITHUB ────────────────────────────────
 async function loadHarga() {
   try {
-    const res = await fetch(CONFIG_URL + "?t=" + Date.now());
+    const res = await fetch("/api/bot?t=" + Date.now());
     if (!res.ok) throw new Error("HTTP " + res.status);
     const data = await res.json();
 
-    RATE       = data.rate       || 105;
-    RATE_CORET = data.rate_coret || 112;
+    RATE       = data.rate       || 140;
+    RATE_CORET = data.rate_coret || 150;
     PROMO_LIST = data.promos     || {};
+    window.RATE_USER = data.rate_username || 140;
 
     document.getElementById("ratePill").textContent = `Rp ${RATE} / Robux`;
     const faqRate = document.getElementById("faqRate");
@@ -1113,9 +1098,8 @@ document.getElementById("customInput").addEventListener("input", function () {
     return;
   }
   const harga  = val * RATE;
-  const setGP  = Math.ceil(val / 0.7);
-  document.getElementById("customPreview").innerHTML =
-    `Set Gamepass: <b>${setGP} Robux</b> &nbsp;·&nbsp; Harga: <b>Rp ${harga.toLocaleString('id-ID')}</b>`;
+    document.getElementById("customPreview").innerHTML =
+    `Harga: <b>Rp ${harga.toLocaleString('id-ID')}</b>`;
   debouncedUpdateConfirmFromCustom(val);
 });
 
@@ -1125,14 +1109,6 @@ const debouncedUpdateConfirmFromCustom = debounce(async function(val) {
 }, 400);
 
 // ─── VALIDASI INPUT ──────────────────────────────────────────
-document.getElementById("passId").addEventListener("input", function () {
-  if (this.value.length > 20) this.value = this.value.slice(0, 20);
-  updateConfirmPass();
-});
-document.getElementById("placeId").addEventListener("input", function () {
-  if (this.value.length > 20) this.value = this.value.slice(0, 20);
-  updateConfirmPlace();
-});
 
 // ─── FIX #2: PROMO INPUT DEBOUNCED ───────────────────────────
 const handlePromoCheck = debounce(async function(value) {
@@ -1146,7 +1122,7 @@ const handlePromoCheck = debounce(async function(value) {
     return;
   }
   try {
-    const res = await fetch("https://kaisar-bot.vercel.app/api/bot", {
+    const res = await fetch("/api/bot", {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-source": "check-promo" },
       body: JSON.stringify({ code })
@@ -1182,32 +1158,14 @@ document.getElementById("promoInput").addEventListener("input", function() {
 });
 
 // ─── KALKULATOR ──────────────────────────────────────────────
-function calcRobux(type) {
-  const r = parseInt(document.getElementById("calcRobuxInput").value);
-  const resEl  = document.getElementById("resRobux");
-  const noteEl = document.getElementById("robuxNote");
-  document.querySelectorAll(".calc-btn").forEach(b => b.classList.remove("active"));
-  if (!r) { resEl.innerHTML = "Masukkan jumlah Robux."; return; }
-  if (type === "before") {
-    document.getElementById("btnBefore").classList.add("active");
-    resEl.innerHTML = `<b>${Math.floor(r * 0.7)} Robux</b> yang diterima`;
-    noteEl.textContent = "Robux yang masuk akan dipotong pajak 30% oleh Roblox.";
-  } else {
-    document.getElementById("btnAfter").classList.add("active");
-    resEl.innerHTML = `Set Gamepass: <b>${Math.ceil(r / 0.7)} Robux</b>`;
-    noteEl.textContent = `Set harga gamepass ke angka ini agar kamu terima tepat ${r} Robux.`;
-  }
-}
-
 function calcHarga() {
   let h = parseInt(document.getElementById("calcHargaInput").value);
   const resEl = document.getElementById("resHarga");
   if (h > 50000000) { document.getElementById("calcHargaInput").value = ""; resEl.innerHTML = "—"; return; }
   if (!h) { resEl.innerHTML = "Masukkan harga untuk melihat Robux yang didapat."; return; }
   const robux     = Math.floor(h / RATE);
-  const setGP     = Math.ceil(robux / 0.7);
-  const bersih    = Math.floor(setGP * 0.7);
-  resEl.innerHTML = `Robux dibeli: <b>${robux} Robux</b><br>Set Gamepass: <b>${setGP} Robux</b><br>Bersih diterima: <b>${bersih} Robux</b>`;
+  if (robux < 100) { resEl.innerHTML = `Minimal order 100 Robux (Rp ${(100 * RATE).toLocaleString('id-ID')})`; return; }
+    resEl.innerHTML = `Robux dibeli: <b>${robux} Robux</b>`;
 }
 
 // ─── CONFIRM PANEL ───────────────────────────────────────────
@@ -1224,7 +1182,7 @@ function updateConfirm() {
 async function buildConfirm(val) {
   // Cek tier otomatis
   try {
-    const resTier = await fetch("https://kaisar-bot.vercel.app/api/bot", {
+    const resTier = await fetch("/api/bot", {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-source": "check-tier" },
       body: JSON.stringify({ robux: val })
@@ -1270,15 +1228,9 @@ async function buildConfirm(val) {
     diskonRow.style.display = "none";
   }
 
-  document.getElementById("cfBefore").textContent = Math.floor(val * 0.7) + " Robux";
-  document.getElementById("cfAfter").textContent  = Math.ceil(val / 0.7) + " Robux";
-  updateConfirmPass();
-  updateConfirmPlace();
   document.getElementById("confirmPanel").style.display = "block";
 }
 
-function updateConfirmPass()  { document.getElementById("cfPass").textContent  = document.getElementById("passId").value.trim()  || "—"; }
-function updateConfirmPlace() { document.getElementById("cfPlace").textContent = document.getElementById("placeId").value.trim() || "—"; }
 function updateConfirmClear() { document.getElementById("confirmPanel").style.display = "none"; }
 function refreshConfirm()     { const val = getCurrentRobux(); if (val) buildConfirm(val); }
 
@@ -1288,11 +1240,13 @@ async function showConfirm() {
   if (!val) { alert("Pilih paket atau isi jumlah Robux dulu."); return; }
 
   // Validasi field wajib
-  const pass  = document.getElementById("passId").value.trim();
-  const place = document.getElementById("placeId").value.trim();
+  const user = document.getElementById("userName").value.trim();
   const pay   = document.getElementById("payment").value.trim();
 
+  if (!/^[A-Za-z0-9_]{3,20}$/.test(user)) { alert("Isi username Roblox yang benar."); return; }
   if (!pay) { alert("Pilih metode pembayaran dulu."); document.getElementById("payment").focus(); return; }
+
+  if (!confirm("SYARAT ORDER:\n- Umur 18+\n- Verifikasi 2 Langkah ON\n\nApakah akun kamu sudah memenuhi syarat?")) return;
 
   // Loading state
   const btn = document.getElementById("btnTopup");
@@ -1314,20 +1268,18 @@ function scrollConfirm() {
 }
 
 async function sendToWA(val) {
-  const pass  = document.getElementById("passId").value.trim();
-  const place = document.getElementById("placeId").value.trim();
+  const user = document.getElementById("userName").value.trim();
   const pay   = document.getElementById("payment").value.trim();
 
   try {
-    await fetch("https://kaisar-bot.vercel.app/api/bot", {
+    await fetch("/api/bot", {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-source": "website-order" },
       body: JSON.stringify({
         robux: val,
         harga: hargaFinal,
-        passId: pass,
-        placeId: place,
-        payment: pay,
+        username: user,
+                payment: pay,
         promo: promoPercent > 0 && promoPercent >= tierPercent ? promoCodeActive : null,
         tierDiskon: tierPercent > 0 && tierPercent > promoPercent ? tierPercent : null
       })
@@ -1335,8 +1287,7 @@ async function sendToWA(val) {
   } catch(e) {}
 
   let extra = "";
-  if (pass)  extra += `\n\nGamepass ID:\n${pass}`;
-  if (place) extra += `\n\nPlace ID:\n${place}`;
+  extra += `\n\nUsername:\n${user}`;
   if (pay)   extra += `\n\nMetode Pembayaran:\n${pay}`;
 
   const diskonAktif = Math.max(tierPercent, promoPercent);
@@ -1346,8 +1297,8 @@ async function sendToWA(val) {
         : `\nKode Promo: ${promoCodeActive} (-${promoPercent}%)`)
     : "";
 
-  const msg = `Halo KaisarStore,\nSaya mau top up Robux\n\nJumlah: ${val} Robux\nHarga: Rp ${hargaFinal.toLocaleString('id-ID')}${diskonLine}\nBefore Tax: ${Math.floor(val*0.7)} Robux\nAfter Tax: ${Math.ceil(val/0.7)} Robux${extra}`;
-  window.open(`https://wa.me/${WA_NUM}?text=${encodeURIComponent(msg)}`);
+  const msg = `Halo KaisarStore,\nSaya mau top up Robux\n\nJumlah: ${val} Robux\nHarga: Rp ${hargaFinal.toLocaleString('id-ID')}${diskonLine}${extra}`;
+  window.location.href = `https://wa.me/${WA_NUM}?text=${encodeURIComponent(msg)}`;
 }
 
 // ─── MOBILE NAV ──────────────────────────────────────────────
@@ -1365,10 +1316,9 @@ let faqExpanded = false;
 const faqs = [
   { q: "Deskripsi Produk Top Up Roblox Robux", a: `Cari tempat Top Up Roblox Robux terpercaya dan termurah? Di sini kamu bisa top up mulai dari <b>100 Robux</b>. Garansi 100% aman.` },
   { q: "Apa itu Robux?", a: `Robux adalah mata uang virtual resmi di game Roblox untuk membeli item, aksesori, gamepass, dan fitur premium.` },
-  { q: "Bagaimana cara top up Robux?", a: `<ol><li>Pilih jumlah Robux.</li><li>Buat Gamepass dan atur sesuai instruksi.</li><li>Isi Gamepass ID dan Place ID.</li><li>Pilih metode pembayaran dan klik Top Up.</li><li>Robux masuk dalam 5 hari setelah pending.</li></ol>` },
+  { q: "Bagaimana cara top up Robux?", a: `<ol><li>Pilih paket atau isi custom (min. 100).</li><li>Isi username Roblox.</li><li>Pilih pembayaran dan klik Top Up Sekarang.</li></ol>Syarat: umur 18+ dan Verifikasi 2 Langkah ON.` },
   { q: "Kenapa Top Up di KaisarStore?", a: `Harga terjangkau, proses cepat, garansi Robux 100% masuk & akun 100% aman. Support selalu siap membantu!` },
   { q: "Berapa harga Robux?", a: `Harga saat ini <b id="faqRate">Rp 105 / Robux</b>. Paket mulai dari <b>100 Robux</b>. Harga dapat berubah sewaktu-waktu.` },
-  { q: "Apakah Robux terpotong pajak?", a: `<b>Before Tax</b>: dipotong 30% oleh Roblox.<br><b>After Tax</b>: tidak ada potongan — Robux diterima utuh.` },
   { q: "Bisa order selain WhatsApp?", a: `Bisa via <b>WhatsApp</b> atau <b>Discord</b> (<a href="https://discord.gg/WH9GXJexZs" target="_blank">join server</a>). WhatsApp lebih cepat responnya. 🚀` },
 ];
 const faqList  = document.getElementById("faqList");
@@ -1431,6 +1381,29 @@ const track = document.getElementById("marqueeTrack");
 // ─── INIT ────────────────────────────────────────────────────
 loadHarga();
 setInterval(loadHarga, 30_000);
+</script>
+<script>
+// Fungsi avatar di Vercel
+const AVATAR_API = "/api";
+(function(){
+  const inp=document.getElementById("userName"), box=document.getElementById("avaBox"),
+        img=document.getElementById("avaImg"), nm=document.getElementById("avaName");
+  let t;
+  inp.addEventListener("input",()=>{
+    clearTimeout(t); box.style.display="none";
+    const u=inp.value.trim();
+    if(!/^[A-Za-z0-9_]{3,20}$/.test(u)) return;
+    t=setTimeout(async()=>{
+      try{
+        const d=await (await fetch(AVATAR_API+"/avatar?username="+encodeURIComponent(u))).json();
+        if(inp.value.trim()!==u) return;
+        img.style.display=d.image?"":"none"; img.src=d.image||"";
+        nm.textContent=d.name?d.displayName+" (@"+d.name+")":"Username tidak ditemukan";
+        box.style.display="flex";
+      }catch(e){}
+    },600);
+  });
+})();
 </script>
 </body>
 </html>
