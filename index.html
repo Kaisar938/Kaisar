@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KaisarStore — Top Up Robux</title>
+<title>KaisarRobux — Top Up Robux</title>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -568,7 +568,7 @@ footer {
   max-width: 960px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr 1fr 1fr;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
   gap: 32px;
   padding-bottom: 40px;
 }
@@ -771,7 +771,7 @@ footer {
 
 <!-- NAVBAR -->
 <nav>
-  <div class="nav-logo"><div class="dot"></div>KaisarStore</div>
+  <div class="nav-logo"><div class="dot"></div>KaisarRobux</div>
   <ul class="nav-links">
     <li><a href="#">Beranda</a></li>
     <li><a href="#paket">Paket</a></li>
@@ -942,8 +942,8 @@ footer {
 <footer>
   <div class="footer-top">
     <div class="footer-brand">
-      <div class="nav-logo"><div class="dot"></div>KaisarStore</div>
-      <p>KaisarStore adalah tempat Top Up Roblox Robux terpercaya dengan proses cepat dan aman.</p>
+      <div class="nav-logo"><div class="dot"></div>KaisarRobux</div>
+      <p>KaisarRobux adalah tempat Top Up Roblox Robux terpercaya dengan proses cepat dan aman.</p>
     </div>
     <div class="footer-col">
       <h4>Bantuan</h4>
@@ -970,11 +970,6 @@ footer {
         <a class="social-icon" href="#" target="_blank" title="TikTok" style="padding:0;overflow:hidden;border-radius:8px"><img src="tiktoklogo.png" style="width:36px;height:36px;object-fit:cover;display:block;"></a>
       </div>
     </div>
-    <div class="footer-col">
-      <h4>Partner</h4>
-      <a href="https://kikir.web.id" target="_blank" style="display:flex;align-items:center;gap:6px;">💸 kikir.web.id</a>
-      <div style="font-size:11px;color:var(--muted);margin-top:2px;line-height:1.5">Transfer antar e-wallet & bank</div>
-    </div>
   </div>
   <div class="footer-payment">
     <h4>Pembayaran</h4>
@@ -989,10 +984,10 @@ footer {
       <div class="payment-item">Indomaret</div>
     </div>
   </div>
-  <div class="copy">© 2025 KaisarStore — All Rights Reserved</div>
+  <div class="copy">© 2025 KaisarRobux — All Rights Reserved</div>
 </footer>
 
-<a href="https://wa.me/6285134906145?text=Halo%20KaisarStore%2C%20saya%20butuh%20bantuan" target="_blank" class="wa-float">💬 Bantuan</a>
+<a href="https://wa.me/6285134906145?text=Halo%20KaisarRobux%2C%20saya%20butuh%20bantuan" target="_blank" class="wa-float">💬 Bantuan</a>
 
 <script>
 const GH_USER = "kaisar938";
@@ -1298,7 +1293,7 @@ async function sendToWA(val) {
         : `\nKode Promo: ${promoCodeActive} (-${promoPercent}%)`)
     : "";
 
-  const msg = `Halo KaisarStore,\nSaya mau top up Robux\n\nJumlah: ${val} Robux\nHarga: Rp ${hargaFinal.toLocaleString('id-ID')}${diskonLine}${extra}`;
+  const msg = `Halo KaisarRobux,\nSaya mau top up Robux\n\nJumlah: ${val} Robux\nHarga: Rp ${hargaFinal.toLocaleString('id-ID')}${diskonLine}${extra}`;
   window.location.href = `https://wa.me/${WA_NUM}?text=${encodeURIComponent(msg)}`;
 }
 
@@ -1318,7 +1313,7 @@ const faqs = [
   { q: "Deskripsi Produk Top Up Roblox Robux", a: `Cari tempat Top Up Roblox Robux terpercaya dan termurah? Di sini kamu bisa top up mulai dari <b>100 Robux</b>. Garansi 100% aman.` },
   { q: "Apa itu Robux?", a: `Robux adalah mata uang virtual resmi di game Roblox untuk membeli item, aksesori, gamepass, dan fitur premium.` },
   { q: "Bagaimana cara top up Robux?", a: `<ol><li>Pilih paket atau isi custom (min. 100).</li><li>Isi username Roblox.</li><li>Pilih pembayaran dan klik Top Up Sekarang.</li></ol>Syarat: umur 18+ dan Verifikasi 2 Langkah ON.` },
-  { q: "Kenapa Top Up di KaisarStore?", a: `Harga terjangkau, proses cepat, garansi Robux 100% masuk & akun 100% aman. Support selalu siap membantu!` },
+  { q: "Kenapa Top Up di KaisarRobux?", a: `Harga terjangkau, proses cepat, garansi Robux 100% masuk & akun 100% aman. Support selalu siap membantu!` },
   { q: "Berapa harga Robux?", a: `Harga saat ini <b id="faqRate">Rp 105 / Robux</b>. Paket mulai dari <b>100 Robux</b>. Harga dapat berubah sewaktu-waktu.` },
   { q: "Bisa order selain WhatsApp?", a: `Bisa via <b>WhatsApp</b> atau <b>Discord</b> (<a href="https://discord.gg/WH9GXJexZs" target="_blank">join server</a>). WhatsApp lebih cepat responnya. 🚀` },
 ];
