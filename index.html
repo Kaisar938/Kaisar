@@ -1383,25 +1383,38 @@ loadHarga();
 setInterval(loadHarga, 30_000);
 </script>
 <script>
-// Fungsi avatar di Vercel
-const AVATAR_API = "/api";
+// Cek username Roblox
 (function(){
-  const inp=document.getElementById("userName"), box=document.getElementById("avaBox"),
-        img=document.getElementById("avaImg"), nm=document.getElementById("avaName");
+  const inp = document.getElementById("userName"), box = document.getElementById("avaBox"),
+        img = document.getElementById("avaImg"), nm = document.getElementById("avaName");
   let t;
-  inp.addEventListener("input",()=>{
-    clearTimeout(t); box.style.display="none";
-    const u=inp.value.trim();
-    if(!/^[A-Za-z0-9_]{3,20}$/.test(u)) return;
-    t=setTimeout(async()=>{
-      try{
-        const d=await (await fetch(AVATAR_API+"/avatar?username="+encodeURIComponent(u))).json();
-        if(inp.value.trim()!==u) return;
-        img.style.display=d.image?"":"none"; img.src=d.image||"";
-        nm.textContent=d.name?d.displayName+" (@"+d.name+")":"Username tidak ditemukan";
-        box.style.display="flex";
-      }catch(e){}
-    },600);
+
+  function show(text, src) {
+    nm.textContent = text;
+    img.style.display = src ? "" : "none";
+    if (src) img.src = src;
+    box.style.display = "flex";
+  }
+
+  inp.addEventListener("input", () => {
+    clearTimeout(t);
+    box.style.display = "none";
+    const u = inp.value.trim();
+    if (!/^[A-Za-z0-9_]{3,20}$/.test(u)) return;
+
+    t = setTimeout(async () => {
+      show("Mencari...");
+      try {
+        const r = await fetch("/api/avatar?username=" + encodeURIComponent(u));
+        if (!r.ok) throw new Error(r.status);
+        const d = await r.json();
+        if (inp.value.trim() !== u) return;
+        if (d.found) show(d.name + " ✅ Ditemukan", d.avatar);
+        else show("❌ Username tidak ditemukan");
+      } catch (e) {
+        if (inp.value.trim() === u) show("⚠️ Gagal cek, coba lagi");
+      }
+    }, 600);
   });
 })();
 </script>
