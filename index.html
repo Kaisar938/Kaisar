@@ -762,6 +762,16 @@ footer {
 .info-list ul{padding:0 0 12px 20px;color:var(--muted);font-size:14px;line-height:1.7}
 .info-list a{color:var(--gold)}
 details{scroll-margin-top:80px}
+.ulas-btn{display:inline-block;margin-top:16px;background:var(--gold);color:#090B16;border:0;border-radius:100px;padding:11px 22px;font-weight:700;cursor:pointer}
+#ulasModal{margin:auto;width:min(92vw,440px);background:var(--surface);color:var(--text);border:1px solid var(--border-gold);border-radius:20px;padding:22px}
+#ulasModal::backdrop{background:rgba(0,0,0,.7)}
+.ulas-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ulas-head>button:not(.ulas-btn),#bintang button{background:none;border:0;color:var(--muted);cursor:pointer;font-size:18px}
+#bintang{margin:12px 0}
+#bintang button{font-size:28px}
+#bintang button.on{color:var(--gold)}
+#ulasText{width:100%;margin:10px 0 0;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:12px;font:inherit;resize:vertical}
+#ulasInfo{margin-top:10px;font-size:13px}
 </style>
 </head>
 <body>
@@ -818,6 +828,15 @@ details{scroll-margin-top:80px}
     <div style="overflow:hidden;position:relative;">
       <div id="marqueeTrack" style="display:flex;gap:16px;width:max-content;animation:marquee 30s linear infinite;"></div>
     </div>
+    <button type="button" class="ulas-btn" onclick="document.getElementById('ulasModal').showModal()">⭐ Beri Ulasan</button>
+    <dialog id="ulasModal">
+      <div class="ulas-head"><b>Beri Ulasan</b><button type="button" onclick="this.closest('dialog').close()" aria-label="Tutup">✕</button></div>
+      <div id="bintang"></div>
+      <input type="text" id="ulasNama" maxlength="20" placeholder="Nama kamu">
+      <textarea id="ulasText" maxlength="500" rows="5" placeholder="Tulis ulasan kamu..."></textarea>
+      <div class="ulas-head"><span id="ulasHitung">0/500</span><button type="button" class="ulas-btn" id="ulasKirim">Kirim</button></div>
+      <div id="ulasInfo"></div>
+    </dialog>
   </section>
 
   <div class="divider"></div>
@@ -1134,6 +1153,7 @@ async function loadHarga() {
     }
 
     renderPaket();
+    renderTesti(data.reviews || []);
   } catch (e) {
     console.warn("Gagal fetch config, pakai harga default.", e.message);
     // FIX #7: update pill & faqRate meskipun fetch gagal
@@ -1468,11 +1488,66 @@ const TESTIMONI = [
   { user: "VortexPlay_", paket: "1000 Robux", text: "Mantap! Robuxnya masuk sesuai yang dipesan. Gas terus!", stars: 5 },
 ];
 const track = document.getElementById("marqueeTrack");
-[...TESTIMONI, ...TESTIMONI].forEach(t => {
-  const card = document.createElement("div");
-  card.className = "testi-card";
-  card.innerHTML = `<div class="testi-user">@${t.user}</div><div class="testi-paket">Top Up ${t.paket}</div><div class="testi-text">"${t.text}"</div><div class="testi-stars">${"★".repeat(t.stars)}</div>`;
-  track.appendChild(card);
+let ulasanTampil = null;
+function renderTesti(ulasan) {
+  const key = JSON.stringify(ulasan);
+  if (key === ulasanTampil) return;
+  ulasanTampil = key;
+  track.innerHTML = "";
+  const list = [...ulasan.map(r => ({ user: r.name, paket: "Ulasan pembeli", text: r.text, stars: r.stars })), ...TESTIMONI];
+  [...list, ...list].forEach(t => {
+    const card = document.createElement("div");
+    card.className = "testi-card";
+    [["testi-user", "@" + t.user], ["testi-paket", t.paket], ["testi-text", t.text], ["testi-stars", "★".repeat(t.stars)]].forEach(([c, v]) => {
+      const el = document.createElement("div");
+      el.className = c;
+      el.textContent = v;
+      card.appendChild(el);
+    });
+    track.appendChild(card);
+  });
+  track.style.animationDuration = list.length * 4 + "s";
+}
+renderTesti([]);
+
+let nilai = 5;
+const bintang = document.getElementById("bintang");
+function isiBintang() { [...bintang.children].forEach((x, i) => x.classList.toggle("on", i < nilai)); }
+for (let n = 1; n <= 5; n++) {
+  const x = document.createElement("button");
+  x.type = "button";
+  x.textContent = "★";
+  x.setAttribute("aria-label", n + " bintang");
+  x.onclick = () => { nilai = n; isiBintang(); };
+  bintang.appendChild(x);
+}
+isiBintang();
+document.getElementById("ulasText").addEventListener("input", function () {
+  document.getElementById("ulasHitung").textContent = this.value.length + "/500";
+});
+document.getElementById("ulasKirim").addEventListener("click", async function () {
+  const name = document.getElementById("ulasNama").value.trim();
+  const text = document.getElementById("ulasText").value.trim();
+  const info = document.getElementById("ulasInfo");
+  if (!name || text.length < 5) { info.textContent = "Isi nama dan ulasan (minimal 5 huruf)."; return; }
+  this.disabled = true;
+  try {
+    const r = await fetch("/api/bot", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-source": "review" },
+      body: JSON.stringify({ name, text, stars: nilai })
+    });
+    if (r.status === 429) info.textContent = "Tunggu sebentar sebelum kirim lagi.";
+    else if (!r.ok) throw new Error(r.status);
+    else {
+      info.textContent = "Terima kasih! Ulasan tampil setelah disetujui admin.";
+      document.getElementById("ulasText").value = "";
+      document.getElementById("ulasHitung").textContent = "0/500";
+    }
+  } catch (e) {
+    info.textContent = "Gagal mengirim, coba lagi.";
+  }
+  this.disabled = false;
 });
 
 // ─── INIT ────────────────────────────────────────────────────
