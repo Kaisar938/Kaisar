@@ -755,6 +755,9 @@ footer {
   .footer-top { grid-template-columns: 1fr 1fr; gap: 24px; }
   footer { padding: 32px 16px 0; }
 }
+.metode-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.metode-tabs button{background:var(--surface);border:1px solid var(--border);border-radius:100px;padding:12px 20px;color:var(--text);font-family:'Syne',sans-serif;font-weight:700;font-size:14px;cursor:pointer}
+.metode-tabs button.active{background:var(--gold);border-color:var(--gold);color:#090B16}
 </style>
 </head>
 <body>
@@ -839,6 +842,11 @@ footer {
   <section id="paket">
     <div class="section-label">Pilih Jumlah</div>
     <div class="section-title">Paket Robux</div>
+    <div class="metode-tabs">
+      <button type="button" class="active" data-m="username">⚡ Robux via Username</button>
+      <button type="button" data-m="gamepass">🎟️ Gamepass 5 Hari</button>
+      <button type="button" data-m="gig">🎁 Gift in Gamepass</button>
+    </div>
     <div class="rate-pill">
       💱 Rate: <b id="ratePill">memuat...</b> &nbsp;·&nbsp; Harga dapat berubah sewaktu-waktu
     </div>
@@ -859,6 +867,7 @@ footer {
 
     <div class="confirm-panel" id="confirmPanel">
       <h3>📋 Ringkasan Pesanan</h3>
+      <div class="confirm-row"><span class="clabel">Metode</span><span class="cval" id="cfMetode">Robux via Username</span></div>
       <div class="confirm-row"><span class="clabel">Paket</span><span class="cval" id="cfPaket">—</span></div>
       <div class="confirm-row"><span class="clabel">Harga</span><span class="cval" id="cfHarga">—</span></div>
       <!-- FIX #4: baris diskon ditambahkan -->
@@ -871,11 +880,16 @@ footer {
     </div>
 
     <div style="display:flex;flex-direction:column;gap:16px">
-      <div style="padding:12px;border:1px solid var(--border-gold);border-radius:10px;font-size:14px">
+      <div id="metodeInfo" style="padding:12px;border:1px solid var(--border-gold);border-radius:10px;font-size:14px">
         ⚡ <b>Proses langsung masuk</b> setelah pembayaran dikonfirmasi, tanpa nunggu 5 hari, dan bisa langsung dipakai.<br>
         ⚠️ <b>Syarat order:</b> umur 18+ dan Verifikasi 2 Langkah (2FA) harus ON.
       </div>
       <div>
+        <div id="detailBox" style="display:none;margin-bottom:16px">
+          <label class="field-label" id="detailLabel"></label>
+          <input type="text" id="detail" maxlength="200" autocomplete="off">
+          <div class="hint" id="detailHint"></div>
+        </div>
         <label class="field-label">Username Roblox</label>
         <input type="text" id="userName" maxlength="20" autocomplete="off" placeholder="Contoh: builderman" oninput="document.getElementById('cfUser').textContent=this.value.trim()||'—'">
         <div id="avaBox" style="display:none;align-items:center;gap:12px;margin-top:10px">
@@ -1016,13 +1030,52 @@ function debounce(fn, delay) {
 }
 
 // ─── FETCH CONFIG DARI GITHUB ────────────────────────────────
+const INFO = {
+  username: "⚡ <b>Proses langsung masuk</b> setelah pembayaran dikonfirmasi, tanpa nunggu 5 hari.<br>⚠️ <b>Syarat order:</b> umur 18+ dan Verifikasi 2 Langkah (2FA) harus ON.",
+  gamepass: "🎟️ <b>Robux masuk sekitar 5 hari</b> setelah gamepass kamu dibeli.<br>⚠️ Buat gamepass sesuai harga yang tertera di bawah, dan matikan Regional Pricing.",
+  gig: "🎁 <b>Gamepass di-gift ke akunmu</b> setelah pembayaran dikonfirmasi.<br>⚠️ Pastikan game-nya mendukung fitur gift. Pilih jumlah sesuai harga gamepass."
+};
+const NAMA_METODE = { username: "Robux via Username", gamepass: "Gamepass 5 Hari", gig: "Gift in Gamepass" };
+let METODE = "username";
+let RATES = {};
+
+function setMetode(m) {
+  METODE = m;
+  RATE = RATES[m] || RATE;
+  document.querySelectorAll(".metode-tabs button").forEach(x => x.classList.toggle("active", x.dataset.m === m));
+  document.getElementById("metodeInfo").innerHTML = INFO[m];
+  document.getElementById("cfMetode").textContent = NAMA_METODE[m];
+  document.getElementById("detail").value = "";
+  document.getElementById("detailBox").style.display = m === "username" ? "none" : "block";
+  document.getElementById("detailLabel").textContent = m === "gig" ? "Nama Game & Gamepass" : "Link Gamepass";
+  document.getElementById("detail").placeholder = m === "gig" ? "Contoh: Drag Drive Simulator - Luxury Pass" : "https://www.roblox.com/game-pass/...";
+  document.getElementById("ratePill").textContent = `Rp ${RATE} / Robux`;
+  renderPaket();
+  document.getElementById("customInput").dispatchEvent(new Event("input"));
+  if (selectedRobux === 0 && getCurrentRobux() === 0) updateConfirmClear();
+  updateHint();
+  calcHarga();
+}
+function updateHint() {
+  const v = getCurrentRobux();
+  document.getElementById("detailHint").textContent =
+    METODE === "gamepass" && v ? `Set harga gamepass: ${Math.ceil(v / 0.7)} Robux` : "";
+}
+document.querySelectorAll(".metode-tabs button").forEach(x => x.addEventListener("click", () => {
+  selectedRobux = 0;
+  document.getElementById("customInput").value = "";
+  setMetode(x.dataset.m);
+  updateConfirmClear();
+}));
+
 async function loadHarga() {
   try {
     const res = await fetch("/api/bot?t=" + Date.now());
     if (!res.ok) throw new Error("HTTP " + res.status);
     const data = await res.json();
 
-    RATE       = data.rate       || 140;
+    RATES = { username: data.rate || 140, gamepass: data.rate_gp || data.rate || 140, gig: data.rate_gig || data.rate || 140 };
+    RATE       = RATES[METODE];
     RATE_CORET = data.rate_coret || 150;
     PROMO_LIST = data.promos     || {};
     window.RATE_USER = data.rate_username || 140;
@@ -1056,7 +1109,7 @@ function renderPaket() {
   grid.innerHTML = "";
   PAKET_DATA.forEach(r => {
     const div = document.createElement("div");
-    div.className = "paket";
+    div.className = r === selectedRobux ? "paket active" : "paket";
     div.innerHTML = `
       <div class="paket-check">✓</div>
       <div class="paket-icon"><img src="robuxlogo.png" style="width:28px;height:28px;object-fit:contain;filter:invert(1);"></div>
@@ -1176,6 +1229,7 @@ function updateConfirm() {
   buildConfirm(val);
 }
 async function buildConfirm(val) {
+  updateHint();
   // Cek tier otomatis
   try {
     const resTier = await fetch("/api/bot", {
@@ -1240,9 +1294,11 @@ async function showConfirm() {
   const pay   = document.getElementById("payment").value.trim();
 
   if (!/^[A-Za-z0-9_]{3,20}$/.test(user)) { alert("Isi username Roblox yang benar."); return; }
+  const detail = document.getElementById("detail").value.trim();
+  if (METODE !== "username" && !detail) { alert("Isi " + document.getElementById("detailLabel").textContent + " dulu."); return; }
   if (!pay) { alert("Pilih metode pembayaran dulu."); document.getElementById("payment").focus(); return; }
 
-  if (!confirm("SYARAT ORDER:\n- Umur 18+\n- Verifikasi 2 Langkah ON\n\nApakah akun kamu sudah memenuhi syarat?")) return;
+  if (METODE === "username" && !confirm("SYARAT ORDER:\n- Umur 18+\n- Verifikasi 2 Langkah ON\n\nApakah akun kamu sudah memenuhi syarat?")) return;
 
   // Loading state
   const btn = document.getElementById("btnTopup");
@@ -1273,6 +1329,8 @@ async function sendToWA(val) {
       headers: { "Content-Type": "application/json", "x-source": "website-order" },
       body: JSON.stringify({
         robux: val,
+        metode: METODE,
+        detail: document.getElementById("detail").value.trim(),
         harga: hargaFinal,
         username: user,
                 payment: pay,
@@ -1284,6 +1342,8 @@ async function sendToWA(val) {
 
   let extra = "";
   extra += `\n\nUsername:\n${user}`;
+  extra += `\n\nTipe Order:\n${NAMA_METODE[METODE]}`;
+  if (METODE !== "username") extra += `\n${document.getElementById("detail").value.trim()}`;
   if (pay)   extra += `\n\nMetode Pembayaran:\n${pay}`;
 
   const diskonAktif = Math.max(tierPercent, promoPercent);
