@@ -758,6 +758,10 @@ footer {
 .metode-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
 .metode-tabs button{background:var(--surface);border:1px solid var(--border);border-radius:100px;padding:12px 20px;color:var(--text);font-family:'Syne',sans-serif;font-weight:700;font-size:14px;cursor:pointer}
 .metode-tabs button.active{background:var(--gold);border-color:var(--gold);color:#090B16}
+.info-list summary{cursor:pointer;font-weight:700;padding:14px 0}
+.info-list ul{padding:0 0 12px 20px;color:var(--muted);font-size:14px;line-height:1.7}
+.info-list a{color:var(--gold)}
+details{scroll-margin-top:80px}
 </style>
 </head>
 <body>
@@ -801,7 +805,7 @@ footer {
     <p>Proses cepat, harga transparan. Ribuan transaksi sukses sejak 2023.</p>
     <div class="hero-stats">
       <div class="stat"><div class="stat-num">1.000+</div><div class="stat-label">Transaksi Sukses</div></div>
-      <div class="stat"><div class="stat-num">Instan</div><div class="stat-label">Tanpa Nunggu 5 Hari</div></div>
+      <div class="stat"><div class="stat-num">3</div><div class="stat-label">Metode Order</div></div>
       <div class="stat"><div class="stat-num">24 Jam</div><div class="stat-label">Support Aktif</div></div>
     </div>
   </section>
@@ -822,9 +826,9 @@ footer {
     <div class="section-label">Langkah-langkah</div>
     <div class="section-title">Cara Order Robux</div>
     <div class="steps">
-      <div class="step-card"><div class="step-num">01</div><h3>Pilih Paket</h3><p>Pilih paket atau isi custom. Minimal 100 Robux.</p></div>
-      <div class="step-card"><div class="step-num">02</div><h3>Isi Username</h3><p>Masukkan username Roblox kamu.</p></div>
-      <div class="step-card"><div class="step-num">03</div><h3>Top Up Sekarang</h3><p>Pilih pembayaran, lalu pencet Top Up Sekarang.</p></div>
+      <div class="step-card"><div class="step-num">01</div><h3>Pilih Paket</h3><p>Pilih metode: Via Username, Gamepass 5 Hari, atau Gift in Gamepass. Minimal 100 Robux.</p></div>
+      <div class="step-card"><div class="step-num">02</div><h3>Isi Username</h3><p>Isi username Roblox, plus link gamepass atau nama game sesuai metode.</p></div>
+      <div class="step-card"><div class="step-num">03</div><h3>Top Up Sekarang</h3><p>Pilih pembayaran, pencet Top Up Sekarang, lalu kirim chat yang muncul ke WhatsApp.</p></div>
       <div class="step-card" style="border-color:var(--border-gold);background:rgba(167,139,250,0.04);grid-column:1/-1">
         <div style="display:flex;align-items:center;gap:12px">
           <span style="font-size:28px">🎬</span>
@@ -955,6 +959,30 @@ footer {
       </button>
     </div>
   </section>
+  <div class="divider"></div>
+  <section id="info">
+    <div class="section-label">Informasi</div>
+    <div class="section-title">Ketentuan Toko</div>
+    <div class="card info-list">
+      <details id="sk"><summary>Syarat &amp; Ketentuan</summary><ul>
+        <li>Isi username, link atau nama gamepass, dan nama game dengan benar.</li>
+        <li>Setelah klik Top Up, kirim chat yang muncul ke WhatsApp kami. Order diproses setelah pembayaran dikonfirmasi.</li>
+        <li>Via Username langsung masuk, Gamepass sekitar 5 hari, Gift in Gamepass sesuai antrean.</li>
+        <li>Kami tidak pernah meminta password, OTP, atau login akun.</li>
+      </ul></details>
+      <details id="refund"><summary>Refund &amp; Komplain</summary><ul>
+        <li>Kalau order tidak bisa diproses (misalnya stok habis), uang dikembalikan penuh.</li>
+        <li>Data salah dan belum diproses: bisa diperbaiki atau dibatalkan. Segera kabari kami.</li>
+        <li>Data salah dan Robux atau item sudah terkirim: tidak bisa refund.</li>
+        <li>Game atau item tidak bisa di-gift: uang kembali atau ganti item.</li>
+        <li>Komplain dan refund diajukan lewat <a href="https://wa.me/6285134906145">WhatsApp</a> dengan bukti bayar.</li>
+      </ul></details>
+      <details id="privasi"><summary>Kebijakan Privasi</summary><ul>
+        <li>Data yang dipakai: username Roblox, detail order, dan info dari chat WhatsApp.</li>
+        <li>Data dipakai hanya untuk memproses order dan bantuan, tidak dijual.</li>
+      </ul></details>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -976,9 +1004,9 @@ footer {
     </div>
     <div class="footer-col">
       <h4>Tentang Kami</h4>
-      <a href="#">Pusat Bantuan</a>
-      <a href="#">Kebijakan Privasi</a>
-      <a href="#">Syarat & Ketentuan</a>
+      <a href="https://wa.me/6285134906145">Pusat Bantuan</a>
+      <a href="#privasi" onclick="document.getElementById('privasi').open=true">Kebijakan Privasi</a>
+      <a href="#sk" onclick="document.getElementById('sk').open=true">Syarat & Ketentuan</a>
     </div>
     <div class="footer-col">
       <h4>Ikuti Kami</h4>
@@ -1002,7 +1030,7 @@ footer {
       <div class="payment-item">Indomaret</div>
     </div>
   </div>
-  <div class="copy">© 2025 KaisarRobux — All Rights Reserved</div>
+  <div class="copy">© 2027 KaisarRobux — All Rights Reserved</div>
 </footer>
 
 <a href="https://wa.me/6285134906145?text=Halo%20KaisarRobux%2C%20saya%20butuh%20bantuan" target="_blank" class="wa-float">💬 Bantuan</a>
@@ -1385,7 +1413,7 @@ let faqExpanded = false;
 const faqs = [
   { q: "Deskripsi Produk Top Up Roblox Robux", a: `Cari tempat Top Up Roblox Robux terpercaya dan termurah? Di sini kamu bisa top up mulai dari <b>100 Robux</b>. Garansi 100% aman.` },
   { q: "Apa itu Robux?", a: `Robux adalah mata uang virtual resmi di game Roblox untuk membeli item, aksesori, gamepass, dan fitur premium.` },
-  { q: "Bagaimana cara top up Robux?", a: `<ol><li>Pilih paket atau isi custom (min. 100).</li><li>Isi username Roblox.</li><li>Pilih pembayaran dan klik Top Up Sekarang.</li></ol>Syarat umur akun 18+ dan Verifikasi 2 Langkah ON hanya untuk Robux via Username.` },
+  { q: "Bagaimana cara top up Robux?", a: `<ol><li>Pilih metode: Via Username, Gamepass 5 Hari, atau Gift in Gamepass.</li><li>Pilih paket atau isi custom (min. 100).</li><li>Isi username dan data yang diminta.</li><li>Pilih pembayaran, klik Top Up Sekarang, lalu kirim chatnya ke WhatsApp.</li></ol>Syarat umur akun 18+ dan Verifikasi 2 Langkah ON hanya untuk Robux via Username.` },
   { q: "Kenapa Top Up di KaisarRobux?", a: `Harga terjangkau, proses cepat, garansi Robux 100% masuk & akun 100% aman. Support selalu siap membantu!` },
   { q: "Berapa harga Robux?", a: `Harga saat ini <b id="faqRate">Rp 105 / Robux</b>. Paket mulai dari <b>100 Robux</b>. Harga dapat berubah sewaktu-waktu.` },
   { q: "Bisa order selain WhatsApp?", a: `Bisa via <b>WhatsApp</b> atau <b>Discord</b> (<a href="https://discord.gg/WH9GXJexZs" target="_blank">join server</a>). WhatsApp lebih cepat responnya. 🚀` },
